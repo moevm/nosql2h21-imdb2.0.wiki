@@ -1,5 +1,3 @@
-# UI mockup and use cases
-
 ## UI mockup
 
 ![](https://github.com/moevm/nosql2h21-imdb2.0/raw/main/wiki/ui/imdb2.0_mockup.svg)
