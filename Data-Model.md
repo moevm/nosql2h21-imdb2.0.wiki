@@ -140,7 +140,7 @@ workerId: <id>
 );
 ```
 
-* ### Поиск по фильмам или работникам киноиндустрии
+* ### Поиск по фильмам и работникам киноиндустрии
 
 ```typescript
 
@@ -173,4 +173,125 @@ db.filmsCollection.find()
 ```typescript
 
 db.workersCollection.find()
+```
+
+# **Модель данных реляционной СУБД**
+## **Диаграмма сущностей**
+## **Оценка объема**
+### **Таблица Workers**
+* _id: VARCHAR L ~ 9 = 9b
+* name: VARCHAR L ~ 12  => v = 12b
+* birthYear: VARCHAR = 4b
+* deathYear: VARCHAR = 4b
+* image: VARCHAR L ~ 70 = 70b
+
+Таким образом, в среднем для хранения одной сущности работника киноиндустрии требуется 99b
+
+### **Таблица Films**
+* _id: VARCHAR L ~ 9 = 9b
+* title: VARCHAR L ~ 14  => v = 14b
+* isAdult: BIT = 1b
+* releaseYear: VARCHAR = 4b
+* duration: INT = 4b
+* genres: VARCHAR N ~ 3 L ~ 6 = 20b
+* poster: VARCHAR L ~ 70 = 70b
+
+Таким образом, в среднем для хранения одной сущности фильма требуется 132b
+
+### **Таблица FilmsCrew**
+* filmId: VARCHAR L ~ 9 = 9b
+* workerId: VARCHAR L ~ 9 = 9b
+* category: VARCHAR L ~ 6 = 6b
+* characters: VARCHAR L ~ 12 = 6b
+
+Таким образом, в среднем для хранения одной сущности фильма требуется 30b
+
+Зависимость общего объема памяти, занимаемой таблицей, вычисляется линейно.
+
+## **Запросы**
+* ### Получить информацию о фильме по его id
+```sql
+SELECT * FROM Films
+WHERE _id = <id>;
+```
+
+* ### Обновить информацию о фильме с filmId
+
+```sql
+UPDATE Films SET
+title = <newTitle>,
+isAdult = <newIsAdult>,
+releaseYear = <newReleaseYear>,
+duration = <newDuration>,
+genres = <newGenres>,
+poster = <newPoster>
+WHERE _id = <id>;
+```
+
+* ### Создание нового фильма
+
+```sql
+INSERT INTO Films (title, isAdult, releaseYear, duration, genres, poster)
+VALUES (<title>, <isAdult>, <releaseYear>, <duration>, <genres>, <poster>);
+```
+
+* ### Удаление фильма
+
+```sql
+DELETE FROM Films WHERE _id = <id>;
+```
+
+
+* ### Получить информацию о работнике киноиндустрии по его id
+```sql
+SELECT * FROM Workers
+WHERE _id = <id>;
+```
+
+* ### Обновить информацию о работнике киноиндустрии с id
+
+```sql
+UPDATE Workers SET
+name= <newName>,
+birthYear= <newBirthYear>,
+deathYear= <newDeathYear>,
+image= <newImage>,
+WHERE _id = <id>;
+```
+
+* ### Создание нового работника киноиндустрии
+
+```sql
+INSERT INTO Workers(name, birthYear, deathYear, image)
+VALUES (<name>, <birthYear>, <deathYear>, <image>);
+```
+
+* ### Удаление работника киноиндустрии
+
+```sql
+DELETE FROM Workers WHERE _id = <id>;
+```
+
+* ### Поиск по фильмам и работникам киноиндустрии
+```sql
+SELECT Films.id, Workers.id FROM Films, Workers
+WHERE Films.title LIKE <query> OR Workers.name LIKE <query>;
+```
+
+* ### Получение уникальных жанров фильмов
+```sql
+
+SELECT DISTINCT genres FROM Films CROSS APPLY STRING_SPLIT(genres, " ");
+```
+
+* ### Получить все фильмы
+```sql
+
+SELECT * FROM Films;
+```
+
+* ### Получить всех работников индустрии
+```sql
+
+SELECT * FROM Workers;
 ```
