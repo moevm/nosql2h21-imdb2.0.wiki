@@ -38,7 +38,7 @@
 db.filmsCollection.find_one({_id: <id>})
 ```
 
-* ### Обновить информацию о фильме с filmId
+* ### Обновить информацию о фильме с id
 
 ```typescript
 
@@ -215,7 +215,7 @@ SELECT * FROM Films
 WHERE _id = <id>;
 ```
 
-* ### Обновить информацию о фильме с filmId
+* ### Обновить информацию о фильме с id
 
 ```sql
 UPDATE Films SET
