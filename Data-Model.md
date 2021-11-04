@@ -1,5 +1,6 @@
 # **Модель данных нереляционной СУБД**
 ## **Диаграмма сущностей**
+![](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/charts/NOSQL_chart.jpeg)
 ## **Оценка объема**
 ### **Коллекция Workers**
 * _id: ObjectId = 12b
@@ -177,6 +178,7 @@ db.workersCollection.find()
 
 # **Модель данных реляционной СУБД**
 ## **Диаграмма сущностей**
+![](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/charts/SQL_chart.jpeg)
 ## **Оценка объема**
 ### **Таблица Workers**
 * _id: VARCHAR L ~ 9 = 9b
