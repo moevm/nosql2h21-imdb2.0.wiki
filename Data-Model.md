@@ -176,6 +176,11 @@ db.filmsCollection.find()
 db.workersCollection.find()
 ```
 
+* ## Пример хранения данных в БД 
+![](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/data_examples/fiilms_example.png)
+![](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/data_examples/filmscrew_example.png)
+![](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/data_examples/workers_example.png)
+
 # **Модель данных реляционной СУБД**
 ## **Диаграмма сущностей**
 ![](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/charts/SQL_chart.jpeg)
@@ -301,3 +306,4 @@ SELECT * FROM Workers;
 # Сравнение моделей
 В SQL модели задействуется меньше памяти, так как в SQL каждый символу строки типа VARCHAR занимает только 1 байт, в отличии от NoSQL. В SQL требуется меньше запросов для совершения операций удаления данных.
 Это связано с тем, что связанные данные в SQL между таблицами изменяются в ходе одного запроса.
+Вывод: SQL лучше, чем NoSQL.
