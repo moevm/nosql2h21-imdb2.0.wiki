@@ -177,9 +177,9 @@ db.workersCollection.find()
 ```
 
 * ## Пример хранения данных в БД 
-![](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/data_examples/fiilms_example.png)
-![](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/data_examples/filmscrew_example.png)
-![](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/data_examples/workers_example.png)
+![Коллекция Films](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/data_examples/fiilms_example.png)
+![Коллекция FilmsCrew](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/data_examples/filmscrew_example.png)
+![Коллекция Workers](https://github.com/moevm/nosql2h21-imdb2.0/blob/main/wiki/data_examples/workers_example.png)
 
 # **Модель данных реляционной СУБД**
 ## **Диаграмма сущностей**
