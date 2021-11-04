@@ -139,3 +139,38 @@ workerId: <id>
 }
 );
 ```
+
+* ### Поиск по фильмам или работникам киноиндустрии
+
+```typescript
+
+db.filmsCollection.find(
+{
+   title: { $regex: <query> }
+}
+);
+
+db.workersCollection.find(
+{
+   name: { $regex: <query> }
+}
+);
+```
+
+* ### Получение уникальных жанров фильмов
+```typescript
+
+db.filmsCollection.find().distinct("genres")
+```
+
+* ### Получить все фильмы
+```typescript
+
+db.filmsCollection.find()
+```
+
+* ### Получить всех работников индустрии
+```typescript
+
+db.workersCollection.find()
+```
